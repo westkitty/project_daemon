@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+httpx
+pydantic
+aiosqlite
+chromadb
+zeroconf
+pytest
+python-dotenv
