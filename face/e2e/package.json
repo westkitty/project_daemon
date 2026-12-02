@@ -1,0 +1,13 @@
+{
+  "name": "daemon-face-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Playwright checks for the DAEMON face: moods, lip-sync timing, offline-only, demo recording",
+  "scripts": {
+    "test": "playwright test",
+    "record": "node record-demo.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

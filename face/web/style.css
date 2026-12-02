@@ -1,0 +1,47 @@
+:root {
+  --glow: #5ef2d6; --glow-deep: #127a6c; --bg1: #05060a; --bg2: #0d1020;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 50% 35%, var(--bg2), var(--bg1) 70%); color: #d9d6ea; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+body { transition: background 1.2s; }
+#stage { position: absolute; inset: 0 0 auto 0; bottom: 170px; display: grid; place-items: center; }
+#face { width: min(92vw, 70vh); height: auto; overflow: visible; }
+.aura { fill: var(--glow); opacity: .10; transition: fill 1s; }
+.horn { fill: #120f1d; stroke: var(--glow); stroke-width: 1.5; stroke-opacity: .55; }
+.horn-tip { fill: var(--glow); }
+.shell { stroke: #3a3157; stroke-width: 2; }
+.plate { stroke: var(--glow); stroke-opacity: .18; stroke-width: 1.5; }
+.sigil { fill: var(--glow); fill-rule: evenodd; opacity: .85; }
+.circuit path { fill: none; stroke: var(--glow); stroke-width: 1.6; stroke-opacity: .45; }
+.circuit circle { fill: var(--glow); opacity: .6; }
+.socket { fill: #0c0a16; stroke: #2c2544; stroke-width: 2; stroke-opacity: .7; }
+.sclera { fill: #0e0c18; }
+.pupil { fill: #05040a; }
+.glint { fill: #fff; opacity: .85; }
+.lid { fill: #141021; }
+.lidline { fill: none; stroke: var(--glow); stroke-width: 2.4; stroke-linecap: round; opacity: .9; }
+.brow { fill: none; stroke: var(--glow); stroke-width: 7; stroke-linecap: round; }
+.cavity { fill: #040308; }
+.teeth { fill: #e9e4ff; opacity: .9; }
+.tongue { fill: #b0476a; }
+.lips { fill: none; stroke: var(--glow); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.tdot { fill: var(--glow); opacity: 0; }
+#zzz text { fill: var(--glow); font: 700 22px ui-monospace, Menlo, monospace; }
+#caption { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); max-width: min(90vw, 640px); text-align: center; font-size: 18px; color: #f0eefc; text-shadow: 0 0 12px var(--glow-deep); min-height: 1.4em; }
+#panel { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(96vw, 760px); background: rgba(10,10,20,.72); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; backdrop-filter: blur(6px); }
+#status { font-size: 12px; opacity: .8; margin-bottom: 6px; }
+#moods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+button { background: #1b1830; color: #e7e3ff; border: 1px solid #3a3157; border-radius: 8px; padding: 6px 10px; font: inherit; cursor: pointer; }
+button[aria-pressed="true"], button.active { border-color: var(--glow); box-shadow: 0 0 8px var(--glow-deep); }
+#say { display: flex; gap: 6px; margin-bottom: 8px; }
+#say input { flex: 1; min-width: 0; background: #0b0a14; color: #fff; border: 1px solid #3a3157; border-radius: 8px; padding: 6px 10px; font: inherit; }
+#controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#wake { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); }
+#wake[hidden] { display: none; }
+#wake button { font-size: 18px; padding: 14px 22px; }
+body.clean #panel { display: none; }
+body.clean #caption { bottom: 10px; }
+body.clean #stage { bottom: 60px; }
+body.clean #face { width: min(94vw, 86vh); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
