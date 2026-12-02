@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAEMON</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="calm">
+<main id="stage">
+  <svg id="face" viewBox="0 0 400 460" role="img" aria-labelledby="face-title">
+    <title id="face-title">DAEMON's face</title>
+    <defs>
+      <radialGradient id="shell" cx="50%" cy="38%" r="70%">
+        <stop offset="0%" stop-color="#2a2340"/>
+        <stop offset="60%" stop-color="#141021"/>
+        <stop offset="100%" stop-color="#07060c"/>
+      </radialGradient>
+      <radialGradient id="plate" cx="50%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#1b1830"/>
+        <stop offset="100%" stop-color="#0b0a14"/>
+      </radialGradient>
+      <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="35%" stop-color="var(--glow)"/>
+        <stop offset="100%" stop-color="var(--glow-deep)"/>
+      </radialGradient>
+      <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="softbloom" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="10"/>
+      </filter>
+      <clipPath id="eyeClipL"><path id="eyeShapeLClip" d=""/></clipPath>
+      <clipPath id="eyeClipR"><path id="eyeShapeRClip" d=""/></clipPath>
+      <clipPath id="mouthClip"><path id="mouthClipPath" d=""/></clipPath>
+    </defs>
+
+    <g id="aura"><ellipse cx="200" cy="250" rx="150" ry="170" class="aura" filter="url(#softbloom)"/></g>
+    <g id="zzz" aria-hidden="true"></g>
+    <g id="thought" aria-hidden="true">
+      <circle class="tdot" r="5"/><circle class="tdot" r="4"/><circle class="tdot" r="3"/>
+    </g>
+
+    <g id="head">
+      <!-- horns / antennae -->
+      <path class="horn" d="M118 128 C 96 84, 84 52, 70 30 C 104 52, 132 86, 146 116 Z"/>
+      <path class="horn" d="M282 128 C 304 84, 316 52, 330 30 C 296 52, 268 86, 254 116 Z"/>
+      <circle class="horn-tip" cx="70" cy="30" r="5" filter="url(#bloom)"/>
+      <circle class="horn-tip" cx="330" cy="30" r="5" filter="url(#bloom)"/>
+      <!-- shell -->
+      <path class="shell" d="M200 92 C 300 92, 344 160, 340 252 C 336 340, 282 410, 200 418 C 118 410, 64 340, 60 252 C 56 160, 100 92, 200 92 Z" fill="url(#shell)"/>
+      <path class="plate" d="M200 122 C 282 122, 316 178, 312 252 C 308 326, 262 384, 200 390 C 138 384, 92 326, 88 252 C 84 178, 118 122, 200 122 Z" fill="url(#plate)"/>
+      <!-- forehead sigil -->
+      <path class="sigil" d="M200 136 L 210 152 L 200 168 L 190 152 Z M200 146 L 204 152 L 200 158 L 196 152 Z" filter="url(#bloom)"/>
+      <!-- cheek circuitry -->
+      <g class="circuit">
+        <path d="M104 290 h18 l8 8 h14"/><circle cx="146" cy="298" r="2.4"/>
+        <path d="M110 306 h10 l6 6 h10"/><circle cx="138" cy="312" r="2"/>
+        <path d="M296 290 h-18 l-8 8 h-14"/><circle cx="254" cy="298" r="2.4"/>
+        <path d="M290 306 h-10 l-6 6 h-10"/><circle cx="262" cy="312" r="2"/>
+      </g>
+
+      <!-- eyes -->
+      <g id="eyeL" class="eye">
+        <path class="socket" id="socketL" d=""/>
+        <g clip-path="url(#eyeClipL)">
+          <path class="sclera" id="scleraL" d=""/>
+          <g id="irisL"><circle class="iris" r="17" fill="url(#iris)" filter="url(#bloom)"/><ellipse class="pupil" id="pupilL" rx="6" ry="13"/><circle class="glint" cx="-6" cy="-7" r="3"/></g>
+          <path class="lid" id="lidLowL" d=""/>
+        </g>
+        <path class="lidline" id="lidLineL" d=""/>
+      </g>
+      <g id="eyeR" class="eye">
+        <path class="socket" id="socketR" d=""/>
+        <g clip-path="url(#eyeClipR)">
+          <path class="sclera" id="scleraR" d=""/>
+          <g id="irisR"><circle class="iris" r="17" fill="url(#iris)" filter="url(#bloom)"/><ellipse class="pupil" id="pupilR" rx="6" ry="13"/><circle class="glint" cx="-6" cy="-7" r="3"/></g>
+          <path class="lid" id="lidLowR" d=""/>
+        </g>
+        <path class="lidline" id="lidLineR" d=""/>
+      </g>
+
+      <!-- brows -->
+      <path id="browL" class="brow" d="" filter="url(#bloom)"/>
+      <path id="browR" class="brow" d="" filter="url(#bloom)"/>
+
+      <!-- mouth -->
+      <g id="mouth">
+        <path id="mouthCavity" class="cavity" d=""/>
+        <g clip-path="url(#mouthClip)">
+          <rect id="teethTop" class="teeth" x="150" y="0" width="100" height="9" rx="2"/>
+          <rect id="teethBot" class="teeth" x="150" y="0" width="100" height="7" rx="2"/>
+          <ellipse id="tongue" class="tongue" cx="200" cy="0" rx="18" ry="9"/>
+        </g>
+        <path id="mouthLips" class="lips" d="" filter="url(#bloom)"/>
+      </g>
+    </g>
+    <rect id="syncFlash" x="-50" y="-50" width="500" height="560" fill="#fff" opacity="0"/>
+  </svg>
+
+  <div id="caption" aria-live="polite"></div>
+</main>
+
+<aside id="panel">
+  <div id="status"><span id="tts-status">connecting…</span> · <span id="daemon-status">DAEMON: —</span> · <span id="mood-label">calm</span></div>
+  <div id="moods" role="group" aria-label="Mood"></div>
+  <form id="say">
+    <input id="say-text" type="text" maxlength="1000" placeholder="Type something for DAEMON to say…" aria-label="Text to speak">
+    <button type="submit">Speak</button>
+    <button type="button" id="ask-btn" title="Send to DAEMON (/say) and speak its reply">Ask DAEMON</button>
+  </form>
+  <div id="controls">
+    <button type="button" id="demo-btn">Demo</button>
+    <button type="button" id="think-btn" aria-pressed="false">Think</button>
+    <label><input type="checkbox" id="motion-toggle"> Reduce motion</label>
+  </div>
+</aside>
+
+<div id="wake" hidden><button type="button" id="wake-btn">Wake DAEMON (enable sound)</button></div>
+<script src="face.js"></script>
+</body>
+</html>
